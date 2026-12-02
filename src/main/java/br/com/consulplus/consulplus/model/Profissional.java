@@ -15,7 +15,7 @@ public class Profissional {
     private String nome;
     private String profissao;
 
-    @OneToMany(mappedBy = "profissional_id")
+    @OneToMany(mappedBy = "profissional")
     private List<Consulta> consultas = new ArrayList<>();
 
 }

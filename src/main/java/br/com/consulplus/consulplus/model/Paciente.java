@@ -4,8 +4,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
 public class Paciente {
 
     @Id
@@ -14,5 +18,5 @@ public class Paciente {
 
     private String nome;
     private String dataNascimento;
-    private Long cpf;
+    private String cpf;
 }
