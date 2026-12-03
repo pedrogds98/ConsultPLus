@@ -19,7 +19,7 @@ public class ConsultaController {
     }
 
     @GetMapping("/consultas")
-    ResponseEntity <List<Consulta>> listarTodas() {
+    ResponseEntity<List<Consulta>> listarTodas() {
         List<Consulta> listaDeConsulta = consultaService.listarTodas();
         if (listaDeConsulta.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
