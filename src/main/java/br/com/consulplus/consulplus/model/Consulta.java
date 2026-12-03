@@ -17,10 +17,10 @@ public class Consulta {
 
     private LocalDateTime dateHora;
     private String status;
-
     @ManyToOne
     private Paciente paciente;
 
     @ManyToOne
     private Profissional profissional;
+
 }
