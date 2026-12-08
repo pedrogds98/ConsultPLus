@@ -6,10 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,14 +31,22 @@ public class PacienteController {
         return ResponseEntity.status(HttpStatus.CREATED).body(paciente);
     }
 
-    @GetMapping("/pacientes")
+    @GetMapping("/listaPaciente")
     public ResponseEntity<List<PacienteDto>> listarPacientes() {
         Optional<List<PacienteDto>> listaDePacientes = pacienteService.listarPacientes();
         if (listaDePacientes.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.status(HttpStatus.OK).body(listaDePacientes.get());
+    }
 
+    @PutMapping("/pacientes/{id}")
+    public ResponseEntity<PacienteDto> atualizarCadastro(@PathVariable Long id, @RequestBody PacienteDto pacienteDto) {
+        Optional<PacienteDto> atualizarPaciente = pacienteService.atualizarPaciente(id, pacienteDto);
+        if (atualizarPaciente.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(atualizarPaciente.get());
     }
 }
 
