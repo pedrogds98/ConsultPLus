@@ -27,13 +27,17 @@ public class PacienteService {
         return Optional.of(toDto(pacienteSave));
     }
 
-    public PacienteDto toDto(Paciente paciente) {
-        return new PacienteDto(paciente.getId(), paciente.getNome(), paciente.getDataNascimento(), paciente.getCpf());
-    }
-
-    public static Paciente toEntity(PacienteDto pacienteDto) {
-        return new Paciente(pacienteDto.getId(), pacienteDto.getNome(), pacienteDto.getDataNascimento(),
-                pacienteDto.getCpf());
+    public Optional<PacienteDto> atualizarPaciente(Long id, PacienteDto pacienteDto) {
+        Optional<Paciente> pacienteEncontrado = pacienteRepository.findById(id);
+        if (pacienteEncontrado.isEmpty()) {
+            return Optional.empty();
+        }
+        Paciente paciente = pacienteEncontrado.get();
+        paciente.setNome(pacienteDto.getNome());
+        paciente.setDataNascimento(pacienteDto.getDataNascimento());
+        paciente.setCpf(pacienteDto.getCpf());
+        pacienteRepository.save(paciente);
+        return Optional.of(paciente).map(this::toDto);
     }
 
     public Optional<List<PacienteDto>> listarPacientes() {
@@ -45,5 +49,14 @@ public class PacienteService {
             return Optional.empty();
         }
         return Optional.of(listaDePacientes);
+    }
+
+    public PacienteDto toDto(Paciente paciente) {
+        return new PacienteDto(paciente.getId(), paciente.getNome(), paciente.getDataNascimento(), paciente.getCpf());
+    }
+
+    public static Paciente toEntity(PacienteDto pacienteDto) {
+        return new Paciente(pacienteDto.getId(), pacienteDto.getNome(), pacienteDto.getDataNascimento(),
+                pacienteDto.getCpf());
     }
 }
