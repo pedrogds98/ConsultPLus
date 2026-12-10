@@ -26,7 +26,7 @@ public class PacienteServiceTest {
 
     @Test
     void DeveDevolverUmPacienteQuandoCpfExiste() {
-        Paciente paciente = new Paciente(1L, "joão", "14/09/1998","1234567899" );
+        Paciente paciente = new Paciente(1L, "joão", "14/09/1998","1234567899", true );
 
 
         when(pacienteRepository.findByCpf("1234567899"))
