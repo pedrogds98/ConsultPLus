@@ -51,12 +51,34 @@ public class PacienteService {
         return Optional.of(listaDePacientes);
     }
 
+    public Optional<PacienteDto> buscarPacientePorCpf(String cpf) {
+        Optional<PacienteDto> buscarPaciente = pacienteRepository.findByCpf(cpf)
+                .map(this::toDto);
+        if (buscarPaciente.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(buscarPaciente.get());
+    }
+
+    public Optional<PacienteDto> inativarPaciente(String cpf) {
+        Optional<Paciente> pacienteInativado = pacienteRepository.findByCpf(cpf);
+        if (pacienteInativado.isEmpty()) {
+            return Optional.empty();
+        }
+        Paciente paciente = pacienteInativado.get();
+        paciente.setStatus(false);
+
+        pacienteRepository.save(paciente);
+        return Optional.of(toDto(paciente));
+    }
+
     public PacienteDto toDto(Paciente paciente) {
-        return new PacienteDto(paciente.getId(), paciente.getNome(), paciente.getDataNascimento(), paciente.getCpf());
+        return new PacienteDto(paciente.getId(), paciente.getNome(), paciente.getDataNascimento(), paciente.getCpf(),
+                paciente.isStatus());
     }
 
     public static Paciente toEntity(PacienteDto pacienteDto) {
         return new Paciente(pacienteDto.getId(), pacienteDto.getNome(), pacienteDto.getDataNascimento(),
-                pacienteDto.getCpf());
+                pacienteDto.getCpf(), pacienteDto.isStatus());
     }
 }
