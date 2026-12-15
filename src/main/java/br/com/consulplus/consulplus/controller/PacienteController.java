@@ -42,12 +42,9 @@ public class PacienteController {
     }
 
     @GetMapping("/{cpf}")
-    public ResponseEntity<PacienteDto> buscarPacientePorCpf(@PathVariable String cpf) {
-        Optional<PacienteDto> buscarPaciente = pacienteService.buscarPacientePorCpf(cpf);
-        if (buscarPaciente.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-        return ResponseEntity.status(HttpStatus.OK).body(buscarPaciente.get());
+    public PacienteDto buscarPacientePorCpf(@PathVariable String cpf) {
+        PacienteDto buscarPaciente = pacienteService.buscarPacientePorCpf(cpf);
+        return buscarPaciente;
     }
 
     @PutMapping("/atualizar/{id}")
