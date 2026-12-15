@@ -12,8 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -32,9 +31,9 @@ public class PacienteServiceTest {
         when(pacienteRepository.findByCpf("1234567899"))
                 .thenReturn(Optional.of(paciente));
 
-        Optional<PacienteDto> pacienteEncontrado = pacienteService.buscarPacientePorCpf("1234567899");
+        PacienteDto pacienteEncontrado = pacienteService.buscarPacientePorCpf("1234567899");
 
-        assertTrue(pacienteEncontrado.isPresent());
-        assertEquals("1234567899", pacienteEncontrado.get().getCpf());
+        assertNotNull(pacienteEncontrado);
+        assertEquals("1234567899", pacienteEncontrado.getCpf());
     }
 }

@@ -1,6 +1,7 @@
 package br.com.consulplus.consulplus.service;
 
 import br.com.consulplus.consulplus.dto.PacienteDto;
+import br.com.consulplus.consulplus.exception.ResourceNotFoundException;
 import br.com.consulplus.consulplus.model.Paciente;
 import br.com.consulplus.consulplus.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
@@ -51,13 +52,11 @@ public class PacienteService {
         return Optional.of(listaDePacientes);
     }
 
-    public Optional<PacienteDto> buscarPacientePorCpf(String cpf) {
-        Optional<PacienteDto> buscarPaciente = pacienteRepository.findByCpf(cpf)
-                .map(this::toDto);
-        if (buscarPaciente.isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(buscarPaciente.get());
+    public PacienteDto buscarPacientePorCpf(String cpf) {
+        PacienteDto buscarPaciente = pacienteRepository.findByCpf(cpf)
+                .map(this::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Paciente não encontrado"));
+        return buscarPaciente;
     }
 
     public Optional<PacienteDto> inativarPaciente(String cpf) {
