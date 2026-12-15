@@ -19,6 +19,7 @@ public class ProfissionalDto {
     private Long id;
     private String nome;
     private String profissao;
+    private String cpf;
 
     @OneToMany(mappedBy = "profissional")
     private List<Consulta> consultas = new ArrayList<>();

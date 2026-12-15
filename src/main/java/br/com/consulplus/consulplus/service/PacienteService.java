@@ -1,8 +1,8 @@
 package br.com.consulplus.consulplus.service;
 
 import br.com.consulplus.consulplus.dto.PacienteDto;
-import br.com.consulplus.consulplus.exception.PacienteNaoEncontrado;
 import br.com.consulplus.consulplus.exception.PacienteJaCadastrado;
+import br.com.consulplus.consulplus.exception.PacienteNaoEncontrado;
 import br.com.consulplus.consulplus.model.Paciente;
 import br.com.consulplus.consulplus.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
