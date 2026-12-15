@@ -1,6 +1,7 @@
 package Service;
 
 import br.com.consulplus.consulplus.dto.PacienteDto;
+import br.com.consulplus.consulplus.exception.PacienteJaCadastrado;
 import br.com.consulplus.consulplus.model.Paciente;
 import br.com.consulplus.consulplus.repository.PacienteRepository;
 import br.com.consulplus.consulplus.service.PacienteService;
@@ -25,8 +26,7 @@ public class PacienteServiceTest {
 
     @Test
     void DeveDevolverUmPacienteQuandoCpfExiste() {
-        Paciente paciente = new Paciente(1L, "joão", "14/09/1998","1234567899", true );
-
+        Paciente paciente = new Paciente(1L, "joão", "14/09/1998", "1234567899", true);
 
         when(pacienteRepository.findByCpf("1234567899"))
                 .thenReturn(Optional.of(paciente));
@@ -35,5 +35,17 @@ public class PacienteServiceTest {
 
         assertNotNull(pacienteEncontrado);
         assertEquals("1234567899", pacienteEncontrado.getCpf());
+    }
+
+    @Test
+    void DeveDevolverExceptionQuandoCpfDuplicadoNoCadastro() {
+        PacienteDto pacienteTeste = new PacienteDto(2L, "Paulo", "13/09/1998",
+                "12345678998", true);
+
+        when(pacienteRepository.existsByCpf("12345678998"))
+                .thenReturn(true);
+
+        assertThrows(PacienteJaCadastrado.class, () -> pacienteService.cadastrarPaciente(pacienteTeste,
+                "12345678998"));
     }
 }
