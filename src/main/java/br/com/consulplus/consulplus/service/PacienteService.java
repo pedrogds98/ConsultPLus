@@ -1,7 +1,8 @@
 package br.com.consulplus.consulplus.service;
 
 import br.com.consulplus.consulplus.dto.PacienteDto;
-import br.com.consulplus.consulplus.exception.ResourceNotFoundException;
+import br.com.consulplus.consulplus.exception.PacienteNaoEncontrado;
+import br.com.consulplus.consulplus.exception.PacienteJaCadastrado;
 import br.com.consulplus.consulplus.model.Paciente;
 import br.com.consulplus.consulplus.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
@@ -20,8 +21,8 @@ public class PacienteService {
 
     public Optional<PacienteDto> cadastrarPaciente(PacienteDto pacienteNovo, String cpf) {
         Boolean pacienteCadastrado = pacienteRepository.existsByCpf(cpf);
-        if (pacienteCadastrado == true) {
-            return Optional.empty();
+        if (pacienteCadastrado) {
+            throw new PacienteJaCadastrado("Paciente já está cadastrado no sistema");
         }
         Paciente pacienteSave = toEntity(pacienteNovo);
         pacienteRepository.save(pacienteSave);
@@ -55,7 +56,7 @@ public class PacienteService {
     public PacienteDto buscarPacientePorCpf(String cpf) {
         PacienteDto buscarPaciente = pacienteRepository.findByCpf(cpf)
                 .map(this::toDto)
-                .orElseThrow(() -> new ResourceNotFoundException("Paciente não encontrado"));
+                .orElseThrow(() -> new PacienteNaoEncontrado("Paciente não encontrado"));
         return buscarPaciente;
     }
 
