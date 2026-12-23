@@ -5,10 +5,7 @@ import br.com.consulplus.consulplus.model.Consulta;
 import br.com.consulplus.consulplus.service.ConsultaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -38,5 +35,11 @@ public class ConsultaController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(consultaCriada.get());
+    }
+
+    @PutMapping("/consultas")
+    public ResponseEntity<ConsultaDto> atualizarConsulta(@PathVariable String cpf, @RequestBody ConsultaDto consulta){
+        Optional<ConsultaDto> consultaAtualizada = consultaService.atualizarConsulta(cpf, consulta);
+
     }
 }
