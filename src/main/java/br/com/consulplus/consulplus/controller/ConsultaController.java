@@ -40,6 +40,9 @@ public class ConsultaController {
     @PutMapping("/consultas")
     public ResponseEntity<ConsultaDto> atualizarConsulta(@PathVariable String cpf, @RequestBody ConsultaDto consulta){
         Optional<ConsultaDto> consultaAtualizada = consultaService.atualizarConsulta(cpf, consulta);
-
+        if (consultaAtualizada.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(consulta);
     }
 }

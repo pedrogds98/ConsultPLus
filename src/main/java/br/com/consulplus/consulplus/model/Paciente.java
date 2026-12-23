@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.repository.cdi.Eager;
 
 import java.util.List;
 
@@ -28,6 +27,6 @@ public class Paciente {
     @OneToMany(fetch = FetchType.LAZY)
     private List<Consulta> consultas;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    private List<Consulta> consultas2;
+    public Paciente(Long id, String nome, String dataNascimento, String cpf, boolean status) {
+    }
 }
