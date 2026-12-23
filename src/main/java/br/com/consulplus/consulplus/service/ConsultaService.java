@@ -1,9 +1,7 @@
 package br.com.consulplus.consulplus.service;
 
 import br.com.consulplus.consulplus.dto.ConsultaDto;
-import br.com.consulplus.consulplus.dto.PacienteDto;
 import br.com.consulplus.consulplus.model.Consulta;
-import br.com.consulplus.consulplus.model.Paciente;
 import br.com.consulplus.consulplus.repository.ConsultaRepository;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,14 +33,27 @@ public class ConsultaService {
         return Optional.of(toDto(consultaSalva));
     }
 
+    public Optional<ConsultaDto> atualizarConsulta(String cpf, ConsultaDto consulta) {
+        Optional<ConsultaDto> atualizarConsulta = consultaRepository.findByCpf(cpf, consulta);
+        if (atualizarConsulta.isEmpty()){
+            return Optional.empty();
+        }
+        ConsultaDto consultaNova = atualizarConsulta.get();
+        consultaNova.setDateHora(consulta.getDateHora());
+        consultaNova.setStatus(consulta.getStatus());
+        consultaNova.setPaciente(consulta.getPaciente());
+        consultaNova.setProfissional(consulta.getProfissional());
+        consultaRepository.save(toEntity(consultaNova));
+        return Optional.of(consultaNova);
+    }
+
     public ConsultaDto toDto(Consulta consulta) {
         return new ConsultaDto(consulta.getId(), consulta.getDateHora(), consulta.getStatus(), consulta.getPaciente(),
                 consulta.getProfissional());
     }
 
-    public static Consulta toEntity(ConsultaDto consultaDto) {
-        return new Consulta(consultaDto.getId(), consultaDto.getDateHora(), consultaDto.getStatus(), consultaDto.getPaciente(),
-                consultaDto.getProfissional());
+    public Consulta toEntity(ConsultaDto consultaDto) {
+        return new Consulta(consultaDto.getId(), consultaDto.getDateHora(), consultaDto.getStatus(),
+                consultaDto.getPaciente(), consultaDto.getProfissional());
     }
 }
-
