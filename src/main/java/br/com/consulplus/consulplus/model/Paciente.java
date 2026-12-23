@@ -30,4 +30,7 @@ public class Paciente {
 
     @OneToMany(fetch = FetchType.LAZY)
     private List<Consulta> consultas2;
+
+    public Paciente(Long id, String nome, String dataNascimento, String cpf, boolean status) {
+    }
 }

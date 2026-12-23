@@ -29,17 +29,21 @@ public class ConsultaController {
     }
 
     @PostMapping("/consultas")
-    public ResponseEntity<ConsultaDto> criarConsulta(@RequestBody ConsultaDto consultaDto){
+    public ResponseEntity<ConsultaDto> criarConsulta(@RequestBody ConsultaDto consultaDto) {
         Optional<ConsultaDto> consultaCriada = consultaService.criarConsulta(consultaDto);
-        if (consultaCriada.isEmpty()){
+        if (consultaCriada.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(consultaCriada.get());
     }
 
     @PutMapping("/consultas")
-    public ResponseEntity<ConsultaDto> atualizarConsulta(@PathVariable String cpf, @RequestBody ConsultaDto consulta){
+    public ResponseEntity<ConsultaDto> atualizarConsulta(@PathVariable String cpf, @RequestBody ConsultaDto consulta) {
         Optional<ConsultaDto> consultaAtualizada = consultaService.atualizarConsulta(cpf, consulta);
+        if (consultaAtualizada.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(consultaAtualizada.get());
 
     }
 }
