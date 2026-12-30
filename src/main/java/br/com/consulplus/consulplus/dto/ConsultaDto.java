@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class ConsultaDto {
     private Long id;
+    private String nome;
+    private String cpf;
     private LocalDateTime dateHora;
     private String status;
     private Paciente paciente;

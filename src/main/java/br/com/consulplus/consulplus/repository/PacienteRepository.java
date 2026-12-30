@@ -1,6 +1,5 @@
 package br.com.consulplus.consulplus.repository;
 
-import br.com.consulplus.consulplus.dto.PacienteDto;
 import br.com.consulplus.consulplus.model.Paciente;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
