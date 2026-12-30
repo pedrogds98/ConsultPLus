@@ -34,26 +34,26 @@ public class ConsultaService {
     }
 
     public Optional<ConsultaDto> atualizarConsulta(String cpf, ConsultaDto consulta) {
-        Optional<ConsultaDto> atualizarConsulta = consultaRepository.findByCpf(cpf, consulta);
-        if (atualizarConsulta.isEmpty()){
+        Optional<Consulta> atualizarConsulta = consultaRepository.findByCpf(cpf);
+        if (atualizarConsulta.isEmpty()) {
             return Optional.empty();
         }
-        ConsultaDto consultaNova = atualizarConsulta.get();
+        Consulta consultaNova = atualizarConsulta.get();
         consultaNova.setDateHora(consulta.getDateHora());
         consultaNova.setStatus(consulta.getStatus());
         consultaNova.setPaciente(consulta.getPaciente());
         consultaNova.setProfissional(consulta.getProfissional());
-        consultaRepository.save(toEntity(consultaNova));
-        return Optional.of(consultaNova);
+        consultaRepository.save(consultaNova);
+        return Optional.of(toDto(consultaNova));
     }
 
     public ConsultaDto toDto(Consulta consulta) {
-        return new ConsultaDto(consulta.getId(), consulta.getDateHora(), consulta.getStatus(), consulta.getPaciente(),
-                consulta.getProfissional());
+        return new ConsultaDto(consulta.getId(), consulta.getNome(), consulta.getCpf(), consulta.getDateHora(),
+                consulta.getStatus(), consulta.getPaciente(), consulta.getProfissional());
     }
 
     public Consulta toEntity(ConsultaDto consultaDto) {
-        return new Consulta(consultaDto.getId(), consultaDto.getDateHora(), consultaDto.getStatus(),
-                consultaDto.getPaciente(), consultaDto.getProfissional());
+        return new Consulta(consultaDto.getId(), consultaDto.getNome(), consultaDto.getCpf(), consultaDto.getDateHora(),
+                consultaDto.getStatus(), consultaDto.getPaciente(), consultaDto.getProfissional());
     }
 }

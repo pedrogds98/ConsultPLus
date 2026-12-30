@@ -1,7 +1,5 @@
 package br.com.consulplus.consulplus.model;
 
-import br.com.consulplus.consulplus.dto.PacienteDto;
-import br.com.consulplus.consulplus.dto.ProfissionalDto;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,6 +20,8 @@ public class Consulta {
 
     private Long id;
 
+    private String nome;
+    private String cpf;
     private LocalDateTime dateHora;
     private String status;
     @ManyToOne
